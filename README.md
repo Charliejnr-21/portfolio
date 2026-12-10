@@ -41,6 +41,7 @@ A clean, **editorial, Behance-inspired** portfolio in the official Orivon brand 
 - ✉️ **Working contact form** (mailto-based, no backend needed)
 - ♿ **Accessible** — skip link, focus states, keyboard-operable cards, reduced-motion support
 - 📱 **Fully responsive** — desktop, tablet and mobile with a full-screen mobile menu
+- 🚀 **Fast by default** — every photo is a display-sized WebP (**60 MB → 3 MB**, −95%) with intrinsic `width`/`height`, so the grid never jumps while images decode
 - ⚡ **Zero dependencies** — semantic HTML, modern CSS, vanilla JS
 
 ## 📂 Structure
@@ -53,23 +54,28 @@ portfolio/
 ├── js/
 │   ├── data.js         # All project & testimonial data
 │   └── app.js          # Rendering, filters, tabs, modal, form
+├── tools/
+│   ├── optimize-assets.py    # Reproducible WebP export + manifest
+│   ├── check-asset-refs.py   # Dead-link check for every asset reference
+│   └── asset-manifest.json   # Generated: pixel size + bytes per image
 └── assets/
-    ├── images/         # Design work, logo, portrait
-    ├── portraits/      # Portrait set of the creative lead (elijah-01…10)
+    ├── images/         # Design work (WebP) + portrait
+    ├── portraits/      # Portrait set of the creative lead (elijah-01…10, WebP)
     └── documents/      # Word / Excel / PowerPoint files, resumes, CV
 ```
 
-**Brand assets** live in `assets/brand/` — official Orivon mark (`mark.png`), wordmark (`wordmark.png`), favicon set (light + dark browser variants, apple-touch-icon) and OG share image, all generated from the client-supplied master files.
+**Brand assets** live in `assets/brand/` — official Orivon mark (`mark.webp`), wordmark (`wordmark.webp`, both light + ivory variants), favicon set (light + dark browser variants, apple-touch-icon) and OG share image, all generated from the client-supplied master files.
 
 **Sections:** Hero → Selected Work → The Office Studio → Services → Capabilities → About (+ Studio strip + Experience + Resume kit) → Testimonials → Contact
 
-**Planning docs** live in `docs/` — dated session records (brand palette application, reference deconstruction, rebrand plan, free-domain guide).
+**Planning docs** live in `docs/` — dated session records (brand palette application, reference deconstruction, rebrand plan, free-domain guide, image performance pipeline).
 
 ## 🛠 Tech
 
 - **HTML5** — semantic, accessible markup
 - **CSS3** — custom properties, grid, masonry columns, scroll-driven reveals
 - **Vanilla JavaScript** — no frameworks, no build step
+- **Images** — WebP exported at display size by `tools/optimize-assets.py` (Pillow); originals parked in git-ignored `_originals/`
 - **Deployment** — GitHub Pages
 
 ## 🚀 Run locally
@@ -80,6 +86,17 @@ cd portfolio
 python3 -m http.server 8000
 # Visit http://localhost:8000
 ```
+
+### Re-exporting imagery
+
+```bash
+pip install pillow
+python tools/optimize-assets.py          # convert + print before/after report
+python tools/optimize-assets.py --clean  # also park heavy sources in _originals/
+python tools/check-asset-refs.py         # confirm every asset link resolves
+```
+
+The script never overwrites an original — it writes `assets/**/<name>.webp` beside it, records the final pixel size and byte count in `tools/asset-manifest.json` (the source of the `width`/`height` attributes), and only moves the source files when you pass `--clean`.
 
 ---
 

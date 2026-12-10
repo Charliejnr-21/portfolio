@@ -132,7 +132,8 @@
                      role="button" aria-label="View case study: ${esc(d.title)}"
                      style="--d:${(i % 6) * 0.05}s; animation: cardIn .6s var(--ease) both; animation-delay:${(i % 6) * 0.05}s">
                 <figure>
-                    <img src="${esc(d.img)}" alt="${esc(d.alt || d.title)}" loading="lazy">
+                    <img src="${esc(d.img)}" alt="${esc(d.alt || d.title)}" loading="lazy" decoding="async"
+                         width="${d.w || 900}" height="${d.h || 1200}">
                     <span class="view-badge" aria-hidden="true">
                         <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 13 13 3M5.5 3H13v7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </span>
@@ -299,7 +300,8 @@
     function buildDesignModal(d) {
         const det = GALLERY_DETAILS[d.id] || {};
         return `
-            <div class="modal-media"><img src="${esc(d.img)}" alt="${esc(d.alt || d.title)}"></div>
+            <div class="modal-media"><img src="${esc(d.img)}" alt="${esc(d.alt || d.title)}" decoding="async"
+                 width="${d.w || 900}" height="${d.h || 1200}"></div>
             <div class="modal-body">
                 <p class="doc-tag">${esc(det.category || d.category)} · ${esc(det.year || d.year)}</p>
                 <h2>${esc(det.title || d.title)}</h2>

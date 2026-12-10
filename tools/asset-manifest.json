@@ -1,0 +1,157 @@
+{
+  "assets/brand/mark-light.webp": {
+    "bytes": 3262,
+    "h": 118,
+    "w": 130
+  },
+  "assets/brand/mark.webp": {
+    "bytes": 2910,
+    "h": 118,
+    "w": 130
+  },
+  "assets/brand/wordmark-light.webp": {
+    "bytes": 11652,
+    "h": 109,
+    "w": 480
+  },
+  "assets/brand/wordmark.webp": {
+    "bytes": 6650,
+    "h": 109,
+    "w": 480
+  },
+  "assets/images/Album Back 1.webp": {
+    "bytes": 204584,
+    "h": 901,
+    "w": 900
+  },
+  "assets/images/Birthday Design ID.webp": {
+    "bytes": 106398,
+    "h": 1238,
+    "w": 900
+  },
+  "assets/images/Call fo Auditions.webp": {
+    "bytes": 352516,
+    "h": 1125,
+    "w": 900
+  },
+  "assets/images/Childrens day.webp": {
+    "bytes": 149722,
+    "h": 1238,
+    "w": 900
+  },
+  "assets/images/DESIGNZ 1.webp": {
+    "bytes": 60152,
+    "h": 900,
+    "w": 900
+  },
+  "assets/images/Dog Detectives.webp": {
+    "bytes": 193028,
+    "h": 1238,
+    "w": 900
+  },
+  "assets/images/Eve Wig Flyer.webp": {
+    "bytes": 236366,
+    "h": 1125,
+    "w": 900
+  },
+  "assets/images/Happy Weekend.webp": {
+    "bytes": 110256,
+    "h": 1238,
+    "w": 900
+  },
+  "assets/images/Hotel Design.webp": {
+    "bytes": 265668,
+    "h": 1125,
+    "w": 900
+  },
+  "assets/images/Marissa's Kitchen 2.webp": {
+    "bytes": 183834,
+    "h": 900,
+    "w": 900
+  },
+  "assets/images/Millicent Elegance and Charm.webp": {
+    "bytes": 173296,
+    "h": 1238,
+    "w": 900
+  },
+  "assets/images/Month of April.webp": {
+    "bytes": 385932,
+    "h": 1238,
+    "w": 900
+  },
+  "assets/images/OCTOBER DESIGN.webp": {
+    "bytes": 65536,
+    "h": 900,
+    "w": 900
+  },
+  "assets/images/Teh_Ry birthday 2.webp": {
+    "bytes": 118892,
+    "h": 1238,
+    "w": 900
+  },
+  "assets/images/Thanksgiving Service May.webp": {
+    "bytes": 215608,
+    "h": 1125,
+    "w": 900
+  },
+  "assets/images/Worship Experience.webp": {
+    "bytes": 115318,
+    "h": 1125,
+    "w": 900
+  },
+  "assets/images/profile.webp": {
+    "bytes": 21804,
+    "h": 807,
+    "w": 700
+  },
+  "assets/portraits/elijah-01.webp": {
+    "bytes": 26248,
+    "h": 801,
+    "w": 700
+  },
+  "assets/portraits/elijah-02.webp": {
+    "bytes": 23994,
+    "h": 801,
+    "w": 700
+  },
+  "assets/portraits/elijah-03.webp": {
+    "bytes": 15322,
+    "h": 1067,
+    "w": 700
+  },
+  "assets/portraits/elijah-04.webp": {
+    "bytes": 15254,
+    "h": 1106,
+    "w": 700
+  },
+  "assets/portraits/elijah-05.webp": {
+    "bytes": 30184,
+    "h": 797,
+    "w": 700
+  },
+  "assets/portraits/elijah-06.webp": {
+    "bytes": 19888,
+    "h": 807,
+    "w": 700
+  },
+  "assets/portraits/elijah-07.webp": {
+    "bytes": 22392,
+    "h": 800,
+    "w": 700
+  },
+  "assets/portraits/elijah-08.webp": {
+    "bytes": 22442,
+    "h": 753,
+    "w": 700
+  },
+  "assets/portraits/elijah-09.webp": {
+    "bytes": 21948,
+    "h": 1008,
+    "w": 700
+  },
+  "assets/portraits/elijah-10.webp": {
+    "bytes": 17860,
+    "h": 807,
+    "w": 700
+  }
+}

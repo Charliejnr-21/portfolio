@@ -3,23 +3,26 @@
    Orivon — Elijah Sunday, Creative Lead
    ============================================================ */
 
+/* Work images are optimised WebP (900px wide) — see tools/optimize-assets.py.
+   `w`/`h` are the real pixel dimensions so the browser can reserve space
+   for each card before the file arrives (no mosaic re-flow while scrolling). */
 const DESIGN_WORK = [
-    {"id": "millicent", "cat": "beauty", "category": "Beauty & Fashion", "year": "2025", "img": "assets/images/Millicent Elegance and Charm.png", "alt": "Millicent Elegance", "title": "Millicent Elegance & Charm"},
-    {"id": "eve-wig", "cat": "beauty", "category": "Beauty & Fashion", "year": "2025", "img": "assets/images/Eve Wig Flyer.png", "alt": "Eve Wig Flyer", "title": "Eve Wig Collection"},
-    {"id": "hotel", "cat": "food", "category": "Food & Hospitality", "year": "2025", "img": "assets/images/Hotel Design.png", "alt": "Hotel Design", "title": "Big John Hotel"},
-    {"id": "worship", "cat": "church", "category": "Faith & Church", "year": "2026", "img": "assets/images/Worship Experience.png", "alt": "Worship Experience", "title": "Worship Experience"},
-    {"id": "october", "cat": "social", "category": "Social Media", "year": "2024", "img": "assets/images/OCTOBER DESIGN.jpg", "alt": "October Design", "title": "October Monthly Design"},
-    {"id": "designz", "cat": "social", "category": "Social Media", "year": "2025", "img": "assets/images/DESIGNZ 1.jpg", "alt": "Designz", "title": "Promotional Design"},
-    {"id": "thanksgiving", "cat": "church", "category": "Faith & Church", "year": "2026", "img": "assets/images/Thanksgiving Service May.png", "alt": "Thanksgiving Service", "title": "Thanksgiving Service"},
-    {"id": "marissa", "cat": "food", "category": "Food & Hospitality", "year": "2025", "img": "assets/images/Marissa's Kitchen 2.png", "alt": "Marissa's Kitchen", "title": "Marissa's Kitchen"},
-    {"id": "auditions", "cat": "event", "category": "Events", "year": "2026", "img": "assets/images/Call fo Auditions.png", "alt": "Call for Auditions", "title": "Call for Auditions"},
-    {"id": "dog-detectives", "cat": "event", "category": "Events", "year": "2025", "img": "assets/images/Dog Detectives.png", "alt": "Dog Detectives", "title": "Dog Detectives"},
-    {"id": "album", "cat": "entertainment", "category": "Entertainment", "year": "2025", "img": "assets/images/Album Back 1.png", "alt": "Album Cover", "title": "Music Album Cover"},
-    {"id": "childrens-day", "cat": "social", "category": "Social Media", "year": "2025", "img": "assets/images/Childrens day.png", "alt": "Children's Day", "title": "Children"},
-    {"id": "teh-ry", "cat": "social", "category": "Social Media", "year": "2025", "img": "assets/images/Teh_Ry birthday 2.png", "alt": "Birthday Design", "title": "Teh_Ry Birthday"},
-    {"id": "birthday-id", "cat": "social", "category": "Social Media", "year": "2026", "img": "assets/images/Birthday Design ID.png", "alt": "Birthday Design", "title": "Birthday Celebration"},
-    {"id": "happy-weekend", "cat": "social", "category": "Social Media", "year": "2025", "img": "assets/images/Happy Weekend.png", "alt": "Happy Weekend", "title": "Happy Weekend"},
-    {"id": "april", "cat": "social", "category": "Social Media", "year": "2025", "img": "assets/images/Month of April.png", "alt": "Month of April", "title": "Month of April"},
+    {"id": "millicent", "cat": "beauty", "category": "Beauty & Fashion", "year": "2025", "img": "assets/images/Millicent Elegance and Charm.webp", "w": 900, "h": 1238, "alt": "Millicent Elegance", "title": "Millicent Elegance & Charm"},
+    {"id": "eve-wig", "cat": "beauty", "category": "Beauty & Fashion", "year": "2025", "img": "assets/images/Eve Wig Flyer.webp", "w": 900, "h": 1125, "alt": "Eve Wig Flyer", "title": "Eve Wig Collection"},
+    {"id": "hotel", "cat": "food", "category": "Food & Hospitality", "year": "2025", "img": "assets/images/Hotel Design.webp", "w": 900, "h": 1125, "alt": "Hotel Design", "title": "Big John Hotel"},
+    {"id": "worship", "cat": "church", "category": "Faith & Church", "year": "2026", "img": "assets/images/Worship Experience.webp", "w": 900, "h": 1125, "alt": "Worship Experience", "title": "Worship Experience"},
+    {"id": "october", "cat": "social", "category": "Social Media", "year": "2024", "img": "assets/images/OCTOBER DESIGN.webp", "w": 900, "h": 900, "alt": "October Design", "title": "October Monthly Design"},
+    {"id": "designz", "cat": "social", "category": "Social Media", "year": "2025", "img": "assets/images/DESIGNZ 1.webp", "w": 900, "h": 900, "alt": "Designz", "title": "Promotional Design"},
+    {"id": "thanksgiving", "cat": "church", "category": "Faith & Church", "year": "2026", "img": "assets/images/Thanksgiving Service May.webp", "w": 900, "h": 1125, "alt": "Thanksgiving Service", "title": "Thanksgiving Service"},
+    {"id": "marissa", "cat": "food", "category": "Food & Hospitality", "year": "2025", "img": "assets/images/Marissa's Kitchen 2.webp", "w": 900, "h": 900, "alt": "Marissa's Kitchen", "title": "Marissa's Kitchen"},
+    {"id": "auditions", "cat": "event", "category": "Events", "year": "2026", "img": "assets/images/Call fo Auditions.webp", "w": 900, "h": 1125, "alt": "Call for Auditions", "title": "Call for Auditions"},
+    {"id": "dog-detectives", "cat": "event", "category": "Events", "year": "2025", "img": "assets/images/Dog Detectives.webp", "w": 900, "h": 1238, "alt": "Dog Detectives", "title": "Dog Detectives"},
+    {"id": "album", "cat": "entertainment", "category": "Entertainment", "year": "2025", "img": "assets/images/Album Back 1.webp", "w": 900, "h": 901, "alt": "Album Cover", "title": "Music Album Cover"},
+    {"id": "childrens-day", "cat": "social", "category": "Social Media", "year": "2025", "img": "assets/images/Childrens day.webp", "w": 900, "h": 1238, "alt": "Children's Day", "title": "Children"},
+    {"id": "teh-ry", "cat": "social", "category": "Social Media", "year": "2025", "img": "assets/images/Teh_Ry birthday 2.webp", "w": 900, "h": 1238, "alt": "Birthday Design", "title": "Teh_Ry Birthday"},
+    {"id": "birthday-id", "cat": "social", "category": "Social Media", "year": "2026", "img": "assets/images/Birthday Design ID.webp", "w": 900, "h": 1238, "alt": "Birthday Design", "title": "Birthday Celebration"},
+    {"id": "happy-weekend", "cat": "social", "category": "Social Media", "year": "2025", "img": "assets/images/Happy Weekend.webp", "w": 900, "h": 1238, "alt": "Happy Weekend", "title": "Happy Weekend"},
+    {"id": "april", "cat": "social", "category": "Social Media", "year": "2025", "img": "assets/images/Month of April.webp", "w": 900, "h": 1238, "alt": "Month of April", "title": "Month of April"},
 ];
 
 const WORD_PROJECTS = [
