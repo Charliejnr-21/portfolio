@@ -1,0 +1,103 @@
+# 2027-01-01 — Premium redesign & interaction upgrade
+
+**Scope:** upgrade the existing Orivon portfolio into a premium editorial experience **without**
+replacing its identity, content, assets or functionality. Single-page static site, zero runtime
+dependencies (unchanged), GitHub Pages deploy (unchanged).
+
+## What was rebuilt
+
+| File | Before | After | Notes |
+|---|---|---|---|
+| `index.html` | 632 lines | ~810 lines | new sections + hooks; all original copy, links and downloads preserved |
+| `css/style.css` | 1861 lines | ~2680 lines | rebuilt as a token-driven design system |
+| `js/app.js` | 479 lines | ~1470 lines | rewritten as guarded, self-contained modules |
+| `js/data.js` | 771 lines | ~1000 lines | **existing data untouched**; 4 new consts appended |
+
+Appended data (never a replacement): `FEATURED_WORK_IDS`, `SERVICES`, `PROCESS_STEPS`, `TOOL_GROUPS`.
+`DESIGN_WORK`, `GALLERY_DETAILS`, `WORD_PROJECTS`, `EXCEL_PROJECTS`, `PPT_PROJECTS`, `TESTIMONIALS`
+are byte-identical to the previous commit.
+
+## Page order
+
+Hero → Marquee → **01 Selected Work** → **02 The Office Studio** → **03 My Process** →
+**04 Services** → **05 Software & Skills** → **06 About** → **07 Testimonials** → **08 Contact** → Footer.
+
+Nav: Home · Work · Documents · Services · Tools · About · Contact + “Let’s Talk” (scrollspy + sliding pill).
+
+## Design system
+
+- **Spacing:** 8-point scale `--sp-1…--sp-16` (0.5rem → 8rem). Section rhythm `--section-pad: clamp(4rem, 9vw, 8rem)`.
+- **Type scale:** `--fs-2xs … --fs-4xl` with three line heights (`--lh-tight/snug/body`).
+  Archivo (display) · Instrument Serif (editorial) · Inter (body) · IBM Plex Mono (labels).
+- **Colour:** brand palette unchanged — Champagne Gold `#D6B36A` is the single accent in
+  Midnight, Gold Shadow `#A98545` in Ivory; new helper tokens only (`--band`, `--grid-line`,
+  `--glass-bg/border`, `--sk-base/shine`, `--wa-*`, `--danger`).
+- **Radii:** `--r-xs/sm/md/lg/xl/pill`. **Elevation:** `--sh-1/2/3` + `--glow`.
+- **Motion:** `--ease`, `--ease-out`, `--t-fast/med/slow`.
+- **Glass** is used in exactly three places where it does a job: sticky header, search panel, contact form.
+- **Canvas grid:** Figma-style 64px grid baked into the `body` background (viewport-fixed, no extra DOM).
+
+## Signature elements
+
+1. **Continuous SVG accent line** — one `<path pathLength="1">` spanning the whole document
+   (`position:absolute; inset:0` on `body`), drawn with `stroke-dasharray/offset` from scroll
+   progress, plus a “pen tip” node located with `getPointAtLength()`. Connects Hero → Work →
+   Process → About → Tools → Contact → Footer. Sits at z-index 2, under `.wrap` content (z-index 3).
+2. **Full-bleed hero** — welcome kicker → per-character name reveal → role → description → CTAs →
+   socials, with a cinematic portrait (glow, light sweep, offset accent frame, glass availability badge).
+3. **Interactive project showcase** — left list (hover/click/keyboard) + right preview that swaps
+   with a clip-path reveal, skeleton handoff and pointer-driven CSS 3D tilt. All 16 projects remain
+   in the filtered masonry grid, and all 16 also appear in the horizontal photo row
+   (scroll-snap + drag + arrows + keyboard + swipe).
+4. **Scroll-driven process** — 5 steps; left rail `position: sticky` on ≥901px with a scroll-derived
+   progress meter, index counter and dimmed/inactive panels; below 900px it collapses to natural
+   vertical scrolling.
+
+## Interactions implemented
+
+| Requirement | Where |
+|---|---|
+| Toggle squash | theme toggle, nav toggle, filters, doc tabs, tool buttons, process buttons, dots, arrows, FAB, magnetic buttons |
+| Magnetic buttons | every `.btn-magnetic` (hero, header CTA, about, stage, doc stage) — button translates/tilts, inner label travels further; auto-disabled on touch and reduced-motion |
+| Tap pill glide | nav, filter bar, doc tab bar — front pill 320ms, blurred back pill 620ms + 70ms delay |
+| Skeleton handoff | work grid, gallery row, showcase stage (shimmer → image fade, no layout shift; intrinsic `width`/`height` kept) |
+| Origin-aware menus | search panel (origin from the trigger’s centre, measured against the header so scaling cannot skew it) and the mobile nav sheet (origin from the toggle) |
+| Expandable search | unfolds from the icon; indexes 16 projects, 30 documents, 6 services, 8 tools, 9 sections; Enter opens the top hit; Esc / outside-click closes |
+| Ambient + cinematic lighting | hero/contact radial washes, portrait glow + light sweep, stage vignette, `.grid-canvas` wash |
+| 3D | CSS `perspective` + `rotateX/Y` tilt on the project preview only (no WebGL, no dependency) |
+| Button-to-progress | contact submit → validation → spinner + meter → mailto hand-off → success/error status → button restored; duplicate submits blocked |
+| Light/dark | Midnight/Ivory, persisted in `localStorage`, system preference on first visit, cross-fade, brand marks swap |
+
+## Accessibility & performance
+
+- Semantic landmarks, skip link, visible `:focus-visible`, `aria-selected / expanded / pressed / live / label`
+  on every dynamic control, roving arrow keys on the showcase list, doc tabs and process rail.
+- `prefers-reduced-motion` kills animation, reveals content immediately and freezes the marquee/strip.
+- `<noscript>` style block guarantees nothing stays hidden if JavaScript never runs.
+- Touch: `@media (hover: none)` neutralises hover transforms; inline links get 40px hit areas;
+  no control under 32px; no hover-only feature.
+- Zero new runtime dependencies; images stay WebP with intrinsic dimensions and `loading="lazy"`
+  below the fold; scroll work is `requestAnimationFrame`-throttled and passive.
+
+## Deliberate deviations
+
+- **GSAP ScrollTrigger / Framer Motion were not added.** The repo is a zero-dependency static site
+  with no build step; shipping a CDN or bundling an animation library would have added weight and a
+  failure mode for one pinned section. The pinned process section, scroll progress and staggered
+  reveals are implemented with CSS `position: sticky`, `IntersectionObserver` and `rAF`.
+- **Software logos are inline SVG brand tiles** (Photoshop / Lightroom / Word / Excel / PowerPoint /
+  CorelDRAW / HTML / CSS) rather than binary logo files — no new assets, no licence exposure, theme-safe.
+- **Web Development lists HTML + CSS only.** No backend technology is claimed anywhere; the category
+  note says so explicitly.
+- **Process visuals** reuse the CSS document mockups rather than inventing new imagery.
+
+## Verification (run at build time)
+
+- `python tools/check-asset-refs.py` → 74 references across 4 files, every asset resolves.
+- jsdom smoke test (49 checks) → render, filters, tabs, modal, search, theme, form progress, a11y basics. **49/49**.
+- Headless Chrome audit at 1440 / 1180 / 820 / 390 / 360 px → no horizontal scroll, no unclipped
+  overflow, no text overflow, all sections rendered, no console errors. **5/5 clean**.
+- Headless Chrome interaction audit (32 checks) → mobile menu, tap targets, theme + contrast
+  (both themes ≥ 4.5:1), accent-line draw, process pinning + meter, showcase swap, modal open/close,
+  document tabs + real file links, magnetic buttons, search origin + results, reduced-motion. **32/32**.
+

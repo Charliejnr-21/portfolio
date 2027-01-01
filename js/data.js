@@ -769,3 +769,197 @@ const TESTIMONIALS = [
     { quote: "Elijah's presentation designs elevated our corporate meetings. The slides were visually stunning, well-organized, and told our story with impact. Highly recommended.", initials: 'HL', name: 'Happylizzi Brand', role: 'Brand & Presentation Design' },
     { quote: "From hotel promotional flyers to complete branding packages, Elijah consistently delivers premium quality. His attention to detail and creative eye are unmatched.", initials: 'BJ', name: 'Big John Hotel', role: 'Hospitality Design' }
 ];
+
+/* ============================================================
+   REDESIGN DATA — appended (existing data above is untouched)
+   ============================================================ */
+
+/* Projects featured in the interactive two-column showcase.
+   All sixteen projects stay available in the full gallery below it. */
+const FEATURED_WORK_IDS = ['millicent', 'hotel', 'worship', 'auditions', 'album', 'marissa'];
+
+/* Six professional services — copy carried over from the original page. */
+const SERVICES = [
+    {
+        id: 'graphic-design',
+        num: '01',
+        icon: 'pen',
+        title: 'Graphic Design',
+        text: 'Premium logos, brand identities, social media visuals, flyers and promotional materials that command attention.',
+        tags: ['Logo & Brand Identity', 'Social Media Design', 'Flyers & Posters', 'Photo Editing & Retouching']
+    },
+    {
+        id: 'document-design',
+        num: '02',
+        icon: 'doc',
+        title: 'Document Design',
+        text: 'Professional Word documents, reports, proposals and company profiles with impeccable formatting and layout.',
+        tags: ['Business Proposals', 'Company Profiles', 'Annual Reports', 'Training Manuals']
+    },
+    {
+        id: 'presentation-design',
+        num: '03',
+        icon: 'deck',
+        title: 'Presentation Design',
+        text: 'Captivating pitch decks, corporate presentations and training slides with stunning visuals and storytelling.',
+        tags: ['Pitch Decks', 'Corporate Presentations', 'Training Slides', 'Data Storytelling']
+    },
+    {
+        id: 'excel-data',
+        num: '04',
+        icon: 'grid',
+        title: 'Excel & Data Solutions',
+        text: 'Interactive dashboards, automated spreadsheets, data analysis and reporting systems that drive decisions.',
+        tags: ['Interactive Dashboards', 'Data Analysis & Reporting', 'Automation & VBA', 'Budget & Financial Models']
+    },
+    {
+        id: 'brand-strategy',
+        num: '05',
+        icon: 'compass',
+        title: 'Brand Strategy',
+        text: 'Complete brand identity systems from concept to delivery — logos, colour palettes, typography and guidelines.',
+        tags: ['Brand Identity Systems', 'Visual Strategy', 'Colour & Typography', 'Brand Guidelines']
+    },
+    {
+        id: 'virtual-assistance',
+        num: '06',
+        icon: 'hands',
+        title: 'Virtual Assistance',
+        text: 'Comprehensive MS Office support — data entry, document formatting, email management and administrative tasks.',
+        tags: ['Data Entry & Management', 'Document Formatting', 'Administrative Support', 'Project Coordination']
+    }
+];
+
+
+/* Five-step process. `mock` picks one of the CSS mockups in js/app.js. */
+const PROCESS_STEPS = [
+    {
+        id: 'discover',
+        num: '01',
+        title: 'Discover',
+        headline: 'Understand the brief',
+        text: 'A short conversation about your brand, your audience, the deadline and what success looks like. Nothing gets designed until the objective is clear.',
+        aside: ['Goal', 'Audience', 'Deadline', 'Success metric'],
+        mock: 'word'
+    },
+    {
+        id: 'research',
+        num: '02',
+        title: 'Research',
+        headline: 'Read the landscape',
+        text: 'Reference gathering and a look at the visual territory your brand should own — so the work lands in context instead of in isolation.',
+        aside: ['References', 'Competitors', 'Category codes', 'Visual territory'],
+        mock: 'swatch'
+    },
+    {
+        id: 'strategy',
+        num: '03',
+        title: 'Strategy',
+        headline: 'Agree the direction',
+        text: 'Palette, typography and layout direction are agreed before the heavy lifting starts. You see the thinking before the polish.',
+        aside: ['Palette', 'Typography', 'Layout system', 'Tone'],
+        mock: 'wireframe'
+    },
+    {
+        id: 'design',
+        num: '04',
+        title: 'Design',
+        headline: 'Build the work',
+        text: 'The concept is executed in Photoshop, CorelDRAW, Word, Excel or PowerPoint — refined until every alignment, margin and metric is right.',
+        aside: ['Composition', 'Typography', 'Data accuracy', 'Revision rounds'],
+        mock: 'canvas'
+    },
+    {
+        id: 'deliver',
+        num: '05',
+        title: 'Deliver',
+        headline: 'Hand it over, ready to use',
+        text: 'Final files exported in the formats you actually need, with source files, documentation or a walkthrough where the brief calls for one.',
+        aside: ['Final exports', 'Source files', 'Documentation', 'Walkthrough'],
+        mock: 'ppt'
+    }
+];
+
+
+
+/* Software & technology — only what the portfolio already confirms.
+   `logo` maps to an inline SVG mark in js/app.js. */
+const TOOL_GROUPS = [
+    {
+        id: 'design',
+        label: 'Design',
+        note: 'Visual identity, layout and image work.',
+        items: [
+            {
+                id: 'photoshop',
+                name: 'Adobe Photoshop',
+                logo: 'photoshop',
+                desc: 'Adobe Photoshop — used for professional image editing, photo manipulation, visual compositions and graphic design.',
+                caps: ['Photo editing & retouching', 'Photo manipulation', 'Visual composition', 'Graphic design']
+            },
+            {
+                id: 'coreldraw',
+                name: 'CorelDRAW',
+                logo: 'coreldraw',
+                desc: 'CorelDRAW — vector illustration and page layout for logos, flyers and posters, built to be printed.',
+                caps: ['Vector illustration', 'Logo & brand marks', 'Flyers & posters', 'Print-ready artwork']
+            },
+            {
+                id: 'lightroom',
+                name: 'Adobe Lightroom',
+                logo: 'lightroom',
+                desc: 'Adobe Lightroom — colour grading and tonal balancing, so photographic material matches the palette of the piece.',
+                caps: ['Colour grading', 'Tone & exposure', 'Photo finishing']
+            }
+        ]
+    },
+    {
+        id: 'office',
+        label: 'Microsoft Office',
+        note: 'Documents, dashboards and presentations.',
+        items: [
+            {
+                id: 'word',
+                name: 'Microsoft Word',
+                logo: 'word',
+                desc: 'Microsoft Word — long-form business documents with the structure, tables and styling that hold up in a boardroom.',
+                caps: ['Business proposals', 'Company profiles', 'Annual reports', 'Training manuals']
+            },
+            {
+                id: 'powerpoint',
+                name: 'Microsoft PowerPoint',
+                logo: 'powerpoint',
+                desc: 'Microsoft PowerPoint — pitch decks, corporate presentations and training slides built around a clear narrative.',
+                caps: ['Pitch decks', 'Corporate presentations', 'Training slides', 'Data storytelling']
+            },
+            {
+                id: 'excel',
+                name: 'Microsoft Excel',
+                logo: 'excel',
+                desc: 'Microsoft Excel — interactive dashboards, automated spreadsheets and reporting systems that drive decisions.',
+                caps: ['Interactive dashboards', 'Advanced formulas', 'VBA & automation', 'Budget & financial models']
+            }
+        ]
+    },
+    {
+        id: 'web',
+        label: 'Web Development',
+        note: 'Frontend — HTML and CSS, confirmed in active use. No backend technologies are claimed here.',
+        items: [
+            {
+                id: 'html',
+                name: 'HTML',
+                logo: 'html',
+                desc: 'HTML — semantic, accessible structure for pages, sections and interface content.',
+                caps: ['Semantic markup', 'Accessible structure', 'Page layout']
+            },
+            {
+                id: 'css',
+                name: 'CSS',
+                logo: 'css',
+                desc: 'CSS — responsive layout, Grid & Flexbox systems and the visual polish on top of the markup.',
+                caps: ['Responsive layouts', 'Grid & Flexbox', 'Design systems']
+            }
+        ]
+    }
+];

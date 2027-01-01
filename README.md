@@ -28,19 +28,21 @@ A clean, **editorial, Behance-inspired** portfolio in the official Orivon brand 
 
 ## ✨ Features
 
-- 🖼 **Behance-style masonry work grid** — 16 commissioned design pieces with category filters
+- 🖼 **Interactive project showcase** — a two-column case-study browser (list ↔ live preview with 3D tilt), all 16 projects still in the filtered masonry grid, plus a swipeable horizontal photo row
 - 📂 **Case-study modals** — every project opens with objective, challenge, solution, palette & typography
-- 🗂 **The Office Studio** — 30 Microsoft Word / Excel / PowerPoint projects as case studies, each with its **actual file downloadable**
-- 🔢 **Editorial numbered services** — six capabilities, from brand identity to virtual assistance
-- 👤 **About** — bio, philosophy, facts, experience timeline and full toolset
+- 🗂 **The Office Studio** — 30 Microsoft Word / Excel / PowerPoint deliverables with a large category presentation, per-deliverable preview and **actual file download**
+- 🧭 **My Process** — five scroll-driven steps; the rail pins on desktop, scrolls naturally on mobile
+- 🔢 **Six service cards** — from graphic design to virtual assistance, with animated icons
+- 🧰 **Software & skills** — interactive tool switcher with authentic SVG brand tiles (Photoshop, CorelDRAW, Lightroom, Word, Excel, PowerPoint, HTML, CSS)
+- 👤 **About** — bio, philosophy, facts, experience timeline, education card and full toolset
 - 📄 **Resume kit** — 4 role-specific resumes + cover letters and the complete CV, one click away
-- 🎭 **Dual theme** — Orivon Midnight / Ivory with smooth cross-fade and per-visitor memory
-- 🧭 **Scrollspy nav**, gold scrollbar, back-to-top button, ambient brand wash
-- 📸 **Studio strip** — a seamless marquee of the creative lead's portraits in About
-- 💬 **Testimonials** from real clients
-- ✉️ **Working contact form** (mailto-based, no backend needed)
-- ♿ **Accessible** — skip link, focus states, keyboard-operable cards, reduced-motion support
-- 📱 **Fully responsive** — desktop, tablet and mobile with a full-screen mobile menu
+- 🎭 **Dual theme** — Orivon Midnight / Ivory, system preference on first visit, remembered per visitor
+- ✨ **Signature interactions** — continuous scroll-drawn SVG accent line, magnetic buttons, squash toggles, sliding pill indicators, skeleton-to-image handoffs, origin-aware search + mobile menu
+- 🔍 **Working expandable search** — projects, documents, services, tools and sections
+- 💬 **Testimonials slider** — autoplay, arrows, dots, swipe
+- ✉️ **Working contact form** — mailto-based with a progress button, validation and a real WhatsApp chat preview
+- ♿ **Accessible** — skip link, focus states, ARIA on every control, keyboard navigation, reduced-motion support
+- 📱 **Fully responsive** — desktop, tablet and mobile with a full-screen mobile menu and 40px touch targets
 - 🚀 **Fast by default** — every photo is a display-sized WebP (**60 MB → 3 MB**, −95%) with intrinsic `width`/`height`, so the grid never jumps while images decode
 - ⚡ **Zero dependencies** — semantic HTML, modern CSS, vanilla JS
 
@@ -48,7 +50,7 @@ A clean, **editorial, Behance-inspired** portfolio in the official Orivon brand 
 
 ```
 portfolio/
-├── index.html          # Single-page site (6 curated sections)
+├── index.html          # Single-page site (9 sections + footer)
 ├── css/
 │   └── style.css       # Design system + all components
 ├── js/
@@ -66,7 +68,7 @@ portfolio/
 
 **Brand assets** live in `assets/brand/` — official Orivon mark (`mark.webp`), wordmark (`wordmark.webp`, both light + ivory variants), favicon set (light + dark browser variants, apple-touch-icon) and OG share image, all generated from the client-supplied master files.
 
-**Sections:** Hero → Selected Work → The Office Studio → Services → Capabilities → About (+ Studio strip + Experience + Resume kit) → Testimonials → Contact
+**Sections:** Hero → Selected Work → The Office Studio → My Process → Services → Software & Skills → About (+ Studio strip + Experience + Education + Resume kit) → Testimonials → Contact → Footer
 
 **Planning docs** live in `docs/` — dated session records (brand palette application, reference deconstruction, rebrand plan, free-domain guide, image performance pipeline).
 
