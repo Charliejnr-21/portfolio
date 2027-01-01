@@ -27,8 +27,9 @@ A clean, **editorial, Behance-inspired** portfolio in the official Orivon brand 
 | Labels & metadata | **Montserrat** (uppercase, tracked) |
 
 Two typefaces only, both served from the repo (`fonts/`) — no Google Fonts request.
-The canvas also layers the supplied backdrop photo (`background/`) under the theme colour,
-and the software marks in **Software & Skills** use the real logo files in `logos/`.
+The canvas layers a sharpened 2× WebP backdrop (`background/orivon-backdrop.webp`) with a liquid
+warp, slow drift and gradient light under the theme veil, and the software marks in
+**Software & Skills** use the real logo files in `logos/`.
 
 ## ✨ Features
 

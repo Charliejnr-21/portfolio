@@ -332,6 +332,7 @@
                 <p class="doc-tag">${esc(det.category || d.category)} · ${esc(det.year || d.year)}</p>
                 <h2 id="modalTitle">${esc(det.title || d.title)}</h2>
                 ${metaGrid([
+                    ['Type', det.type],
                     ['Client', det.clientType],
                     ['Industry', det.industry],
                     ['Software', det.software],
@@ -1306,6 +1307,21 @@
         });
     }
 
+    /* ============ Immersive backdrop — scroll parallax ============ */
+    function initBackdrop() {
+        const layer = $('.bg-photo-parallax');
+        if (!layer || reduceMotion()) return;
+        const update = raf(() => {
+            const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+            const p = clamp(window.scrollY / max, 0, 1);
+            // ±2vh drift — stays inside the plate's -8% bleed
+            layer.style.transform = `translate3d(0, ${((p - 0.5) * -4).toFixed(2)}vh, 0)`;
+        });
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+    }
+
     /* ============ Continuous SVG accent line ============ */
     function initAccentLine() {
         const rail = $('.accent-rail');
@@ -1470,6 +1486,7 @@
         initScrollSpy();
 
         initAccentLine();
+        initBackdrop();
         initMagnetic();
 
         // modal close hooks

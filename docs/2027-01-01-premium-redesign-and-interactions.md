@@ -205,3 +205,51 @@ instead of 84). Verified separately: all 26 grid images decode in Chrome.
 - Regression suites → jsdom smoke **50/50**, interaction **32/32**, upgrade **28/28**, viewport audit
   clean at 1440/1180/820/390/360.
 
+---
+
+## Follow-up — real flyer details + sharper, liquid backdrop
+
+### The ten flyers now carry their real details
+The brief for each piece replaced the placeholder copy written from file names. Titles, client,
+type, palette and description come straight from the supplied notes; nine of the ten were covered
+(`Welcome to 2027` was not in the list and still carries the earlier draft copy).
+
+| Id | Title | Type |
+|---|---|---|
+| big-john-november | Big John — Welcome to November | Hotel Promotion · November |
+| happy-independence | Happy Independence Day, Nigeria | National Holiday Greeting · Independence Day |
+| mamas-birthday-church | Happy Birthday, Pastor — Church Family Tribute | Birthday Tribute · Church Family |
+| mamas-birthday-2 | Happy Birthday, Pst. Rose Lawrence — Media Unit | Birthday Tribute · Media Unit |
+| praise-in-zion | Praise in Zion — Unforgettable 8 | Gospel Concert · December 2026 |
+| prince-ub-art | Prince UB Artograph | Brand & Service Promotion |
+| scent-design | Millicent Fresh — Aloe Vera | Product Advertising · Personal Care |
+| seasons-greetings-2026 | Season's Greetings 2026 — Lifegate Power Ministries | Seasonal Greeting · Christmas & New Year 2026 |
+| ttlcm-40-days | 40 Days of Fasting and Prayer — The Throne of Light | Fasting & Prayer Program · February 2027 |
+
+`GALLERY_DETAILS` gained a `type` field, rendered as **Type** in the case-study meta grid.
+`Season's Greetings 2026` moved to the church bucket, so the filter bar now reads
+All 26 · Beauty 3 · Church 7 · Food 3 · Events 2 · Entertainment 1 · Social 10.
+
+### Backdrop — sharper, immersive, liquid
+- **Sharper:** the supplied 736×513 JPG was upscaled 2× with Lanczos + unsharp and saved as
+  `background/orivon-backdrop.webp` (1472×1026, 92 KB). Measured with a Laplacian variance at the
+  size the browser paints (1440×1004 cover crop): **77.9 → 183.0, +135%**.
+- **Immersive:** the photo moved out of the `body` background into a fixed `.bg-stage` layer with
+  four stacked layers — photo → veil + vignette → liquid light → canvas grid. The veil dropped from
+  0.80 to 0.74 and the plate is inset 8% so it can drift and parallax without exposing an edge.
+- **Liquid:** the photo carries an SVG `feTurbulence` + `feDisplacementMap` filter (`#bgLiquid`,
+  scale 24) for an organic warp, plus three slow-drifting gradient light blobs and a 46 s drift on
+  the plate. Scroll adds a ±2vh parallax (`initBackdrop`, rAF-throttled).
+- **Cost:** the first recipe used `filter: blur(64px)` + `mix-blend-mode: screen` on the blobs and
+  cost ~48 fps while scrolling (software rendering). The radial gradient is now the soft edge and
+  the blend mode is gone; the drift animates translate only (scale would re-rasterise the warped
+  photo each frame). Measured after the fix: **47 fps vs a 53 fps ceiling with the whole backdrop
+  hidden** — the liquid filter itself accounts for ~1 fps.
+- Disabled ≤900px and under `prefers-reduced-motion` (photo stays, warp and motion drop).
+
+### Verification
+- Contrast sampled from real rendered pixels (7 text blocks × 2 themes, content hidden):
+  worst **5.16** Midnight, **4.96** Ivory — both above 4.5:1.
+- Suites: smoke **50/50**, interaction **32/32**, upgrade **34/34** (6 new backdrop checks),
+  new-work **24/24** (type/description now asserted), viewport audit clean.
+

@@ -95,8 +95,13 @@
     --header-glass: rgba(7, 19, 33, 0.86);
     --shadow: rgba(2, 6, 12, 0.55);
     --grid-line: rgba(247, 242, 232, 0.045);
-    --bg-photo: url("../background/download (73).jpg");
-    --bg-veil: rgba(7, 19, 33, 0.80);
+    --bg-photo: url("../background/orivon-backdrop.webp");
+    --bg-veil: rgba(7, 19, 33, 0.74);
+    --bg-vignette: rgba(4, 10, 18, 0.82);
+    --blob-a: rgba(214, 179, 106, 0.26);
+    --blob-a2: rgba(214, 179, 106, 0.12);
+    --blob-b: rgba(52, 75, 104, 0.34);
+    --blob-b2: rgba(52, 75, 104, 0.16);
     --glass-bg: rgba(11, 31, 58, 0.55);
     --glass-border: rgba(247, 242, 232, 0.13);
     --sk-base: rgba(247, 242, 232, 0.06);
@@ -195,7 +200,12 @@
     --header-glass: rgba(247, 242, 232, 0.88);
     --shadow: rgba(17, 19, 21, 0.14);
     --grid-line: rgba(11, 31, 58, 0.055);
-    --bg-veil: rgba(247, 242, 232, 0.93);
+    --bg-veil: rgba(247, 242, 232, 0.91);
+    --bg-vignette: rgba(252, 249, 243, 0.62);
+    --blob-a: rgba(169, 133, 69, 0.12);
+    --blob-a2: rgba(169, 133, 69, 0.05);
+    --blob-b: rgba(52, 75, 104, 0.08);
+    --blob-b2: rgba(52, 75, 104, 0.04);
     --glass-bg: rgba(255, 255, 255, 0.72);
     --glass-border: rgba(11, 31, 58, 0.10);
     --sk-base: rgba(11, 31, 58, 0.06);
@@ -233,17 +243,8 @@ body {
     line-height: var(--lh-body);
     color: var(--ink);
     background-color: var(--bg);
-    /* Layered canvas, all viewport-fixed:
-       Figma-style grid → theme veil → supplied backdrop photo (blended into --bg) */
-    background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(var(--bg-veil), var(--bg-veil)),
-        var(--bg-photo);
-    background-size: 64px 64px, 64px 64px, cover, cover;
-    background-position: center, center, center, center 38%;
-    background-repeat: repeat, repeat, no-repeat, no-repeat;
-    background-attachment: fixed, fixed, fixed, fixed;
+    /* The photo, veil, liquid light and canvas grid live in .bg-stage (fixed layer)
+       so they can carry the liquid filter and slow motion without repainting the page. */
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     -webkit-tap-highlight-color: transparent;
@@ -344,6 +345,94 @@ main { position: relative; }
         radial-gradient(46rem 32rem at 8% 12%, var(--accent-tint), transparent 70%);
     opacity: 0.85;
 }
+
+/* ============================================================
+   IMMERSIVE BACKDROP
+   One fixed stage, four layers:
+   photo (liquid-warped, slowly drifting) → theme veil → liquid light → canvas grid
+   ============================================================ */
+.bg-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--bg);
+    contain: layout paint style;
+}
+
+/* the photo plate is inset so the warp + drift never expose an edge */
+.bg-photo-parallax,
+.bg-photo-drift { position: absolute; inset: -8%; will-change: transform; }
+
+.bg-photo {
+    position: absolute;
+    inset: 0;
+    background-image: var(--bg-photo);
+    background-size: cover;
+    background-position: center 38%;
+    background-repeat: no-repeat;
+    /* url(#bgLiquid) = feTurbulence + feDisplacementMap → the liquid warp */
+    filter: url(#bgLiquid) saturate(1.08) contrast(1.08) brightness(1.06);
+    transform: scale(1.02);
+}
+.bg-photo-drift { animation: bgDrift 46s ease-in-out infinite alternate; }
+/* translate only — animating scale here would force the warped photo to re-rasterise every frame */
+@keyframes bgDrift {
+    from { transform: translate3d(-1.1%, -0.9%, 0); }
+    to   { transform: translate3d(1.3%, 1.1%, 0); }
+}
+
+/* theme veil + edge vignette keep every text block readable over the photo */
+.bg-veil {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(130% 100% at 50% 0%, transparent 38%, var(--bg-vignette) 100%),
+        linear-gradient(var(--bg-veil), var(--bg-veil));
+}
+
+/* slow liquid light — soft gradient blobs drifting and breathing.
+   No blur filter and no blend mode: the radial gradient *is* the soft edge, so these
+   layers cost nothing to scroll (measured ~44fps vs ~5fps with blur(64px) + screen). */
+.bg-liquid { position: absolute; inset: 0; overflow: hidden; }
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform;
+    animation: blobDrift 34s ease-in-out infinite alternate;
+}
+.blob-1 {
+    width: 46vmax; height: 46vmax; left: -10%; top: -14%;
+    background: radial-gradient(circle at 40% 40%, var(--blob-a) 0%, var(--blob-a2) 34%, transparent 68%);
+}
+.blob-2 {
+    width: 38vmax; height: 38vmax; right: -8%; top: 16%;
+    background: radial-gradient(circle at 50% 50%, var(--blob-b) 0%, var(--blob-b2) 32%, transparent 70%);
+    animation-duration: 44s; animation-delay: -11s;
+}
+.blob-3 {
+    width: 44vmax; height: 44vmax; left: 24%; bottom: -24%;
+    background: radial-gradient(circle at 50% 50%, var(--blob-a) 0%, var(--blob-a2) 36%, transparent 72%);
+    animation-duration: 54s; animation-delay: -23s;
+}
+@keyframes blobDrift {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    50%  { transform: translate3d(6vw, -4vh, 0) scale(1.14); }
+    100% { transform: translate3d(-5vw, 5vh, 0) scale(0.92); }
+}
+
+/* Figma-style canvas grid, on top of the veil */
+.bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+}
+
+.bg-filter-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* ---------- Continuous SVG accent line ---------- */
 .accent-rail {
@@ -2713,6 +2802,10 @@ a.contact-v:hover { color: var(--accent-text); }
     .tools-grid { grid-template-columns: 1fr; }
     .tool-stage { position: static; }
     .contact-grid { grid-template-columns: 1fr; }
+
+    /* backdrop: keep the sharpened photo, drop the SVG warp + soften the light on phones */
+    .bg-photo { filter: saturate(1.08) contrast(1.08) brightness(1.06); }
+    .blob { opacity: 0.75; }
 }
 
 @media (max-width: 820px) {
@@ -2806,6 +2899,11 @@ a.contact-v:hover { color: var(--accent-text); }
     .marquee-track, .strip-track { animation: none !important; }
     .process-panel { opacity: 1 !important; }
     .accent-path { stroke-dashoffset: 0 !important; }
+
+    /* backdrop: no drift, no liquid warp, no parallax — the photo stays, sharp */
+    .bg-photo-drift, .blob { animation: none !important; }
+    .bg-photo { filter: saturate(1.08) contrast(1.08) brightness(1.06) !important; }
+    .bg-photo-parallax { transform: none !important; }
 }
 
 
