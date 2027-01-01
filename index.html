@@ -37,10 +37,9 @@
         })();
     </script>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <!-- Fonts — Clash Display + Montserrat, self-hosted from /fonts -->
+    <link rel="preload" as="font" type="font/otf" crossorigin href="fonts/clash-display-font/ClashDisplay-Bold.otf">
+    <link rel="preload" as="font" type="font/ttf" crossorigin href="fonts/montserrat/Montserrat-Regular.ttf">
 
     <!-- Styles -->
     <link rel="stylesheet" href="css/style.css">
@@ -292,7 +291,12 @@
 
                 <div class="process-grid" id="processGrid">
                     <aside class="process-aside">
-                        <ol class="process-nav" id="processNav"></ol>
+                        <div class="process-nav-wrap">
+                            <span class="glide glide-v" aria-hidden="true">
+                                <i class="glide-back"></i><i class="glide-front"></i>
+                            </span>
+                            <ol class="process-nav" id="processNav"></ol>
+                        </div>
                         <div class="process-meter" aria-hidden="true">
                             <span class="process-meter-fill" id="processMeterFill"></span>
                         </div>
@@ -711,7 +715,7 @@
                             <label for="cfMessage">Project details</label>
                             <textarea id="cfMessage" name="message" rows="5" placeholder="Timeline, deliverables, links to references…" required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-accent btn-full btn-send" id="cfSubmit">
+                        <button type="submit" class="btn btn-accent btn-full btn-send btn-magnetic" id="cfSubmit">
                             <span class="btn-label">Send message</span>
                             <span class="btn-spinner" aria-hidden="true"></span>
                             <span class="btn-meter" aria-hidden="true"></span>

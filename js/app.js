@@ -263,6 +263,24 @@
         return { place };
     }
 
+    /* Vertical twin of the pill — sub-section lists (process steps, software list) */
+    function initGlideV(container, itemSel, activeClass) {
+        if (!container) return null;
+        const glide = $('.glide-v', container);
+        if (!glide) return null;
+        function place() {
+            const active = $(itemSel + '.' + activeClass, container);
+            if (!active || !active.offsetHeight) { glide.classList.remove('is-on'); return; }
+            glide.style.setProperty('--py', active.offsetTop + 'px');
+            glide.style.setProperty('--ph', active.offsetHeight + 'px');
+            glide.classList.add('is-on');
+        }
+        place();
+        window.addEventListener('resize', raf(place));
+        window.addEventListener('load', place);
+        return { place };
+    }
+
     /* ============ Case-study modal ============ */
     let lastFocused = null;
 
@@ -788,6 +806,7 @@
             </article>`).join('');
 
         const btns = $$('.process-btn', nav);
+        const navGlide = initGlideV(nav.parentElement, '.process-btn', 'is-active');
         btns.forEach((btn, i) => {
             btn.addEventListener('click', () => {
                 squash(btn);
@@ -803,6 +822,7 @@
             if (idx) idx.textContent = String(i + 1).padStart(2, '0');
             const fill = $('#processMeterFill');
             if (fill) fill.style.width = ((progress == null ? (i + 1) / PROCESS_STEPS.length : progress) * 100) + '%';
+            if (navGlide) navGlide.place();
             if (scroll) {
                 const target = $('#step-' + PROCESS_STEPS[i].id);
                 if (target) target.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' });
@@ -875,58 +895,61 @@
     }
 
     /* ============ 05 · Software & skills ============ */
+    /* Software marks.
+       · `src`  → the authentic logo file from /logos (rendered as an <img>)
+       · `svg`  → vector mark used only where no logo file exists yet
+       · `tile: true` → the vector mark draws its own app tile, so the chip
+         background/border/padding is dropped to let it fill the square. */
+    const ADOBE_TILE = label => '<svg viewBox="0 0 48 48" aria-hidden="true">' +
+        '<rect x="1" y="1" width="46" height="46" rx="11" fill="#001E36" stroke="#1B4B6E" stroke-width="2"/>' +
+        '<rect x="4" y="4" width="40" height="18" rx="8" fill="#0B3A55" opacity="0.7"/>' +
+        '<text x="24" y="32" text-anchor="middle" font-family="\'Clash Display\',\'Montserrat\',sans-serif" ' +
+        'font-size="20" font-weight="600" fill="#31A8FF">' + label + '</text></svg>';
+
     const LOGOS = {
-        photoshop: {
-            chip: '#001E36',
-            svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-family="Archivo, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#31A8FF">Ps</text></svg>'
-        },
-        lightroom: {
-            chip: '#001E36',
-            svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-family="Archivo, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#31A8FF">Lr</text></svg>'
-        },
-        coreldraw: {
-            chip: '#0E7C4A',
-            svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2c3.6 0 6.3 2.9 6.3 6.6 0 3.4-2.6 6.2-6 6.2-1.6 0-2.9-.5-4-1.5l-2.3 2.1.5-3A6.3 6.3 0 0 1 5.7 10.8c0-3.7 2.7-6.6 6.3-6.6Z" fill="#fff"/><path d="M10.4 15.2c-.9-.4-1.5-1.4-1.5-2.6 0-1.6.9-2.7 2.2-2.7 1 0 1.7.6 1.7 1.5 0 1.2-1.3 1.7-2.4 1.9 0 .7.5 1.1 1.2 1.1.5 0 .9-.1 1.3-.3l.3.9c-.6.3-1.2.4-1.8.4-.4 0-.7 0-1-.2Z" fill="#0E7C4A"/></svg>'
-        },
-        word: {
-            chip: '#185ABD',
-            svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-family="Archivo, Inter, sans-serif" font-size="13" font-weight="700" fill="#fff">W</text></svg>'
-        },
-        excel: {
-            chip: '#107C41',
-            svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-family="Archivo, Inter, sans-serif" font-size="13" font-weight="700" fill="#fff">X</text></svg>'
-        },
-        powerpoint: {
-            chip: '#C43E1C',
-            svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-family="Archivo, Inter, sans-serif" font-size="13" font-weight="700" fill="#fff">P</text></svg>'
-        },
-        html: {
-            chip: '#E34F26',
-            svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16" text-anchor="middle" font-family="Archivo, Inter, sans-serif" font-size="10.5" font-weight="700" fill="#fff">&lt;/&gt;</text></svg>'
-        },
-        css: {
-            chip: '#1572B6',
-            svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16" text-anchor="middle" font-family="Archivo, Inter, sans-serif" font-size="10.5" font-weight="700" fill="#fff">{ }</text></svg>'
-        }
+        photoshop: { tile: true, svg: ADOBE_TILE('Ps') },
+        lightroom: { tile: true, svg: ADOBE_TILE('Lr') },
+        coreldraw: { src: 'logos/Corel Draw Logo.png' },
+        word: { src: 'logos/Microsoft Logo.png' },
+        excel: { src: 'logos/Excel Logo.png' },
+        powerpoint: { src: 'logos/Power Point Logo.png' },
+        frontend: { svg: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.6 8.4 5 12l3.6 3.6M15.4 8.4 19 12l-3.6 3.6M13.4 7.4l-2.8 9.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+        backend: { svg: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="5.5" rx="1.6" stroke="currentColor" stroke-width="1.5"/><rect x="3.5" y="13" width="17" height="5.5" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M7 7.25h.01M7 15.75h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' },
+        html: { svg: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.6 8.4 5 12l3.6 3.6M15.4 8.4 19 12l-3.6 3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+        css: { svg: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.4 5.6c-2 0-2.4 1.2-2.4 3v1.2c0 1.2-.6 1.9-1.6 2.2 1 .3 1.6 1 1.6 2.2v1.2c0 1.8.4 3 2.4 3M14.6 5.6c2 0 2.4 1.2 2.4 3v1.2c0 1.2.6 1.9 1.6 2.2-1 .3-1.6 1-1.6 2.2v1.2c0 1.8-.4 3-2.4 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' }
     };
-    const toolState = { group: null, item: null };
+    const toolState = { group: null, item: null, glide: null };
+
+    /* Renders one logo: authentic image when a file exists, vector mark otherwise. */
+    function logoMark(key, kind) {
+        const logo = LOGOS[key] || LOGOS.frontend;
+        const base = kind === 'stage' ? 'tool-logo' : 'tool-chip';
+        if (logo.src) {
+            return `<span class="${base} logo-fade" aria-hidden="true"><img src="${esc(logo.src)}" alt=""
+                        loading="lazy" decoding="async"></span>`;
+        }
+        return `<span class="${base}${logo.tile ? ' tool-tile' : ''}" aria-hidden="true">${logo.svg || ''}</span>`;
+    }
 
     function renderToolCats() {
         const cats = $('#toolCats');
         if (!cats || typeof TOOL_GROUPS === 'undefined') return;
-        cats.innerHTML = TOOL_GROUPS.map(g => `
+        cats.innerHTML = '<span class="glide glide-v" aria-hidden="true">' +
+            '<i class="glide-back"></i><i class="glide-front"></i></span>' +
+            TOOL_GROUPS.map(g => `
             <div class="tool-group" data-group="${esc(g.id)}">
                 <p class="tool-group-label">${esc(g.label)}</p>
-                ${g.items.map(it => {
-                    const logo = LOGOS[it.logo] || LOGOS.html;
-                    return `<button class="tool-btn" type="button" role="tab" aria-selected="false"
-                                    data-tool="${esc(it.id)}" data-group="${esc(g.id)}">
-                                <span class="tool-chip" style="--chip:${logo.chip}" aria-hidden="true">${logo.svg}</span>
-                                <span class="tool-btn-name">${esc(it.name)}</span>
-                            </button>`;
-                }).join('')}
+                ${g.items.map(it => `
+                    <button class="tool-btn" type="button" role="tab" aria-selected="false"
+                            data-tool="${esc(it.id)}" data-group="${esc(g.id)}">
+                        ${logoMark(it.logo, 'chip')}
+                        <span class="tool-btn-name">${esc(it.name)}</span>
+                    </button>`).join('')}
                 <p class="tool-group-note">${esc(g.note)}</p>
             </div>`).join('');
+
+        $$('.logo-fade', cats).forEach(handoff);
+        toolState.glide = initGlideV(cats, '.tool-btn', 'is-active');
 
         $$('.tool-btn', cats).forEach(btn => {
             btn.addEventListener('click', () => {
@@ -950,18 +973,19 @@
             b.classList.toggle('is-active', on);
             b.setAttribute('aria-selected', String(on));
         });
+        if (toolState.glide) toolState.glide.place();
 
         const stage = $('#toolStage');
         if (!stage) return;
-        const logo = LOGOS[item.logo] || LOGOS.html;
         stage.innerHTML = `
             <p class="tool-stage-tag" style="--i:0">${esc(group.label)}</p>
-            <span class="tool-logo" style="--chip:${logo.chip};--i:1" aria-hidden="true">${logo.svg}</span>
+            <span style="--i:1;display:block">${logoMark(item.logo, 'stage')}</span>
             <h3 class="tool-stage-name" style="--i:2">${esc(item.name)}</h3>
             <p class="tool-stage-desc" style="--i:3">${esc(item.desc)}</p>
             <ul class="tool-caps" style="--i:4">
                 ${item.caps.map(c => `<li>${esc(c)}</li>`).join('')}
             </ul>`;
+        $$('.logo-fade', stage).forEach(handoff);
         if (animate) {
             stage.classList.remove('is-in');
             void stage.offsetWidth;

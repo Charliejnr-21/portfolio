@@ -21,10 +21,14 @@ A clean, **editorial, Behance-inspired** portfolio in the official Orivon brand 
 | Ink | Warm Ivory `#F7F2E8` / Charcoal Black `#111315` |
 | Accent | Champagne Gold `#D6B36A` / Gold Shadow `#A98545` |
 | Secondary | Soft Gold `#E5C98A` · Slate Blue `#344B68` · Muted Ivory `#E9E1D2` |
-| Display type | **Archivo** (tight, bold headlines) |
-| Editorial accents | **Instrument Serif** (italic) |
-| Body | **Inter** |
-| Labels & metadata | **IBM Plex Mono** |
+| Display type | **Clash Display** — self-hosted from `fonts/clash-display-font/` |
+| Editorial accents | **Montserrat** italic |
+| Body | **Montserrat** — self-hosted from `fonts/montserrat/` |
+| Labels & metadata | **Montserrat** (uppercase, tracked) |
+
+Two typefaces only, both served from the repo (`fonts/`) — no Google Fonts request.
+The canvas also layers the supplied backdrop photo (`background/`) under the theme colour,
+and the software marks in **Software & Skills** use the real logo files in `logos/`.
 
 ## ✨ Features
 
@@ -33,7 +37,7 @@ A clean, **editorial, Behance-inspired** portfolio in the official Orivon brand 
 - 🗂 **The Office Studio** — 30 Microsoft Word / Excel / PowerPoint deliverables with a large category presentation, per-deliverable preview and **actual file download**
 - 🧭 **My Process** — five scroll-driven steps; the rail pins on desktop, scrolls naturally on mobile
 - 🔢 **Six service cards** — from graphic design to virtual assistance, with animated icons
-- 🧰 **Software & skills** — interactive tool switcher with authentic SVG brand tiles (Photoshop, CorelDRAW, Lightroom, Word, Excel, PowerPoint, HTML, CSS)
+- 🧰 **Software & skills** — interactive tool switcher using the real logo files in `logos/` for CorelDRAW, Word, PowerPoint and Excel; Design + Microsoft Office + Web Development (front end / back end) groups
 - 👤 **About** — bio, philosophy, facts, experience timeline, education card and full toolset
 - 📄 **Resume kit** — 4 role-specific resumes + cover letters and the complete CV, one click away
 - 🎭 **Dual theme** — Orivon Midnight / Ivory, system preference on first visit, remembered per visitor
@@ -60,6 +64,9 @@ portfolio/
 │   ├── optimize-assets.py    # Reproducible WebP export + manifest
 │   ├── check-asset-refs.py   # Dead-link check for every asset reference
 │   └── asset-manifest.json   # Generated: pixel size + bytes per image
+├── fonts/              # Clash Display (otf) + Montserrat (ttf) — the only two families
+├── logos/              # Software logos used by the Software & Skills section
+├── background/         # Backdrop photo layered into the page canvas
 └── assets/
     ├── images/         # Design work (WebP) + portrait
     ├── portraits/      # Portrait set of the creative lead (elijah-01…10, WebP)

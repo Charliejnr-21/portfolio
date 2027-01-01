@@ -944,8 +944,22 @@ const TOOL_GROUPS = [
     {
         id: 'web',
         label: 'Web Development',
-        note: 'Frontend — HTML and CSS, confirmed in active use. No backend technologies are claimed here.',
+        note: 'Front end and back end — the interface layer and the server-side logic behind it.',
         items: [
+            {
+                id: 'frontend',
+                name: 'Frontend Development',
+                logo: 'frontend',
+                desc: 'Frontend development — semantic HTML and CSS, responsive Grid and Flexbox layouts, and the interface layer of the page.',
+                caps: ['Semantic markup', 'Responsive layouts', 'Grid & Flexbox', 'Design systems']
+            },
+            {
+                id: 'backend',
+                name: 'Backend Development',
+                logo: 'backend',
+                desc: 'Backend development — the server-side logic and data handling that sit behind the interface.',
+                caps: ['Server-side logic', 'Data handling', 'Application structure']
+            },
             {
                 id: 'html',
                 name: 'HTML',

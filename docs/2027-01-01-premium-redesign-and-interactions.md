@@ -101,3 +101,62 @@ Nav: Home · Work · Documents · Services · Tools · About · Contact + “Let
   (both themes ≥ 4.5:1), accent-line draw, process pinning + meter, showcase swap, modal open/close,
   document tabs + real file links, magnetic buttons, search origin + results, reduced-motion. **32/32**.
 
+---
+
+## Follow-up — logos, backdrop, two fonts, extra interaction wiring
+
+Scope was limited to what was asked; no section was redesigned or removed.
+
+### Software marks (Software & Skills)
+`LOGOS` in `js/app.js` is now asset-driven: `src` → the real logo file from `logos/`, `svg` → a vector
+mark only where no file exists. Rendered through one helper, `logoMark(key, kind)`.
+
+| Entry | Mark |
+|---|---|
+| CorelDRAW | `logos/Corel Draw Logo.png` |
+| Microsoft Word | `logos/Microsoft Logo.png` |
+| Microsoft PowerPoint | `logos/Power Point Logo.png` |
+| Microsoft Excel | `logos/Excel Logo.png` |
+| Adobe Photoshop, Adobe Lightroom | vector Adobe-style app tile — **no file supplied yet** |
+| Frontend / Backend / HTML / CSS | vector glyph |
+
+`logos/` contained four files at the time of writing. Dropping `Photoshop` and `Lightroom` images into
+that folder and adding one `src` line each in `LOGOS` completes the set — nothing else changes.
+
+Tiles became neutral (theme canvas + hairline border) so the artwork reads on both themes, and every
+logo fades in through the existing skeleton-handoff helper (`.logo-fade` / `is-ready`) — no hard swap.
+
+### Web Development group
+Now lists **Frontend Development** and **Backend Development** (as requested) with the existing
+**HTML** and **CSS** entries kept. Copy is deliberately generic — no specific backend language or
+framework is claimed.
+
+### Canvas backdrop
+`body` layers `background/download (73).jpg` under the Figma grid and a theme veil
+(`--bg-veil`: 0.80 Midnight / 0.93 Ivory), `cover`, `fixed`, so the photo blends into `--bg`
+instead of replacing it. Text contrast is unchanged because the veil sits on top.
+
+### Typography
+Only two families now: **Clash Display** (display) and **Montserrat** (body, accents, labels), both
+self-hosted from `fonts/` via `@font-face`. The Google Fonts request was removed and the two
+heaviest faces are preloaded. `font-weight: 800` was normalised to `700` because Clash Display has
+no 800 cut. Self-hosted fonts need an `http(s)` origin — `python -m http.server` locally, or the
+deployed site.
+
+### Interaction wiring
+- **Send message** button is now magnetic (`.btn-magnetic`); the label travels further than the
+  button while the progress meter stays put (`> span:first-child` selector).
+- **Tap pill glide** extended to the two sub-section selectors that had no pill: the process step
+  rail and the software list (new vertical `.glide-v`). The pill carries the active highlight on
+  desktop; the old tint background returns under 900px where the process rail scrolls horizontally.
+- Theme toggle squash, origin-aware search/menu, expandable search, skeleton handoff and the
+  button-to-progress flow were already in place and re-verified.
+
+### Verification
+- Viewport audit 1440/1180/820/390/360 px → clean (a 360px grid blow-out introduced by the new
+  process wrapper was found and fixed with `minmax(0, 1fr)` + `min-width: 0`).
+- Upgrade audit (28 checks) → fonts loaded and limited to two families, backdrop applied, four logo
+  files wired + loaded + faded in, selection/description/capabilities preserved, both pills aligned,
+  magnetic send button, toggle squash, search origin, no console errors. **28/28**.
+- Regression suites re-run → interaction **32/32**, jsdom smoke **50/50**, viewport audit clean.
+
