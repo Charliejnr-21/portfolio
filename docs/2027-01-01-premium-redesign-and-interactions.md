@@ -160,3 +160,48 @@ deployed site.
   magnetic send button, toggle squash, search origin, no console errors. **28/28**.
 - Regression suites re-run → interaction **32/32**, jsdom smoke **50/50**, viewport audit clean.
 
+---
+
+## Follow-up — ten more projects added
+
+Ten PNG exports were sitting in `assets/images/` but were never wired into the portfolio. They were
+converted with the existing pipeline (`python tools/optimize-assets.py --clean`) and added to both
+`DESIGN_WORK` and `GALLERY_DETAILS`.
+
+| Project | Category | Year | WebP | Before → after |
+|---|---|---|---|---|
+| Big John — November Flyer | Food & Hospitality | 2026 | 900×900 | 2.21 MB → 167 KB |
+| Scent Design | Beauty & Fashion | 2026 | 900×1125 | 776 KB → 36 KB |
+| Praise in Zion | Faith & Church | 2026 | 900×1125 | 2.15 MB → 133 KB |
+| TTLCM — 40 Days | Faith & Church | 2026 | 900×1125 | 2.55 MB → 150 KB |
+| Mama's Birthday (Church) | Faith & Church | 2026 | 900×1125 | 1.70 MB → 110 KB |
+| Mama's Birthday II | Faith & Church | 2026 | 900×1125 | 1.90 MB → 120 KB |
+| Prince Ub — Art Piece | Social Media | 2026 | 900×1125 | 1.72 MB → 139 KB |
+| Happy Independence | Social Media | 2026 | 900×867 | 1.18 MB → 63 KB |
+| Seasons Greetings 2026 | Social Media | 2026 | 900×1125 | 1.12 MB → 54 KB |
+| Welcome to 2027 | Social Media | 2027 | 900×1125 | 2.04 MB → 83 KB |
+
+**18.9 MB of PNG → 1.06 MB of WebP (−94%).** The PNG sources were parked in `_originals/`
+(git-ignored) so the repo only carries the WebP files, matching every other image on the site.
+
+Counts and copy updated to match: filter bar (`All 26`, Beauty 3, Church 6, Food 3, Events 2,
+Entertainment 1, Social 11), the Work section description (“Twenty-six commissioned pieces”), the
+About stat (Design projects → 26) and the README.
+
+New case studies carry **name, category, year, software, a palette sampled from the actual pixels**
+and a description/objective. `typography`, `challenges` and `solution` were deliberately left out for
+these ten — they can't be read off the artwork, and the modal skips empty fields, so nothing renders
+blank.
+
+Note: `tools/check-asset-refs.py` has a character class that excludes parentheses, so
+`assets/images/MAMA'S BIRTHDAY (CHURCH).webp` is the one reference it does not scan (83 refs checked
+instead of 84). Verified separately: all 26 grid images decode in Chrome.
+
+### Verification
+- New-work audit (22 checks) → 26 cards in the grid and the photo row, all 10 new titles present,
+  every image `.webp`, filter counts match the label text and the click result, all 26 images decode,
+  skeleton handoff completes on all 26, case study opens with palette + description, the new work is
+  searchable. **22/22**.
+- Regression suites → jsdom smoke **50/50**, interaction **32/32**, upgrade **28/28**, viewport audit
+  clean at 1440/1180/820/390/360.
+

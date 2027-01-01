@@ -23,6 +23,16 @@ const DESIGN_WORK = [
     {"id": "birthday-id", "cat": "social", "category": "Social Media", "year": "2026", "img": "assets/images/Birthday Design ID.webp", "w": 900, "h": 1238, "alt": "Birthday Design", "title": "Birthday Celebration"},
     {"id": "happy-weekend", "cat": "social", "category": "Social Media", "year": "2025", "img": "assets/images/Happy Weekend.webp", "w": 900, "h": 1238, "alt": "Happy Weekend", "title": "Happy Weekend"},
     {"id": "april", "cat": "social", "category": "Social Media", "year": "2025", "img": "assets/images/Month of April.webp", "w": 900, "h": 1238, "alt": "Month of April", "title": "Month of April"},
+    {"id": "big-john-november", "cat": "food", "category": "Food & Hospitality", "year": "2026", "img": "assets/images/Big John November Flyer.webp", "w": 900, "h": 900, "alt": "Big John November Flyer", "title": "Big John — November Flyer"},
+    {"id": "scent-design", "cat": "beauty", "category": "Beauty & Fashion", "year": "2026", "img": "assets/images/Scent Design.webp", "w": 900, "h": 1125, "alt": "Scent Design", "title": "Scent Design"},
+    {"id": "praise-in-zion", "cat": "church", "category": "Faith & Church", "year": "2026", "img": "assets/images/Praise in Zion.webp", "w": 900, "h": 1125, "alt": "Praise in Zion", "title": "Praise in Zion"},
+    {"id": "ttlcm-40-days", "cat": "church", "category": "Faith & Church", "year": "2026", "img": "assets/images/TTLCM 40 DAYS.webp", "w": 900, "h": 1125, "alt": "TTLCM 40 Days", "title": "TTLCM — 40 Days"},
+    {"id": "mamas-birthday-church", "cat": "church", "category": "Faith & Church", "year": "2026", "img": "assets/images/MAMA'S BIRTHDAY (CHURCH).webp", "w": 900, "h": 1125, "alt": "Mama's Birthday — Church", "title": "Mama's Birthday (Church)"},
+    {"id": "mamas-birthday-2", "cat": "church", "category": "Faith & Church", "year": "2026", "img": "assets/images/MAMA'S BIRTHDAY 2.webp", "w": 900, "h": 1125, "alt": "Mama's Birthday II", "title": "Mama's Birthday II"},
+    {"id": "prince-ub-art", "cat": "social", "category": "Social Media", "year": "2026", "img": "assets/images/Prince Ub ART.webp", "w": 900, "h": 1125, "alt": "Prince Ub Art Piece", "title": "Prince Ub — Art Piece"},
+    {"id": "happy-independence", "cat": "social", "category": "Social Media", "year": "2026", "img": "assets/images/Happy Independence.webp", "w": 900, "h": 867, "alt": "Happy Independence", "title": "Happy Independence"},
+    {"id": "seasons-greetings-2026", "cat": "social", "category": "Social Media", "year": "2026", "img": "assets/images/Seasons Greetings 2026.webp", "w": 900, "h": 1125, "alt": "Seasons Greetings 2026", "title": "Seasons Greetings 2026"},
+    {"id": "welcome-to-2027", "cat": "social", "category": "Social Media", "year": "2027", "img": "assets/images/Welcome to 2027.webp", "w": 900, "h": 1125, "alt": "Welcome to 2027", "title": "Welcome to 2027"},
 ];
 
 const WORD_PROJECTS = [
@@ -758,6 +768,118 @@ const GALLERY_DETAILS = {
         typography: 'Oswald, Open Sans',
         challenges: 'Creating a design that works across multiple contexts and audiences.',
         solution: 'Used a bold, versatile layout with clear contact information and a design that translates well across different social platforms.'
+    },
+
+    /* ---- 2026–27 batch ---- */
+    'big-john-november': {
+        title: 'Big John — November Flyer',
+        category: 'Food & Hospitality',
+        industry: 'Hospitality',
+        clientType: 'Freelance Client Project',
+        year: '2026',
+        software: 'Adobe Photoshop, CorelDRAW',
+        description: 'A square November promotion flyer for Big John Hotel, built on deep navy and teal with silver highlights. The square crop is composed to hold up in the feed and on a printed sheet without being re-cropped.',
+        objective: 'Promote the November offer in a single square format that reads clearly at feed size and in print.',
+        palette: 'Deep Navy, Teal, Silver'
+    },
+    'scent-design': {
+        title: 'Scent Design',
+        category: 'Beauty & Fashion',
+        industry: 'Fragrance & Lifestyle',
+        clientType: 'Freelance Client Project',
+        year: '2026',
+        software: 'Adobe Photoshop, CorelDRAW',
+        description: 'A fragrance piece set on a dark ground with muted coral and red accents. The layout leans on contrast and negative space so the product carries the frame — luxury product styling in the same family as the other beauty work here.',
+        objective: 'Position the fragrance as a premium product with a dark, restrained composition that still stops the scroll.',
+        palette: 'Black, Muted Coral, Deep Red'
+    },
+    'praise-in-zion': {
+        title: 'Praise in Zion',
+        category: 'Faith & Church',
+        industry: 'Faith & Religion',
+        clientType: 'Freelance Client Project',
+        year: '2026',
+        software: 'Adobe Photoshop, CorelDRAW',
+        description: 'A worship-programme flyer in deep green and ivory. The event name is set large enough to read from a phone screen, with the supporting details kept quiet underneath so the hierarchy never fights itself.',
+        objective: 'Announce the worship gathering with a calm, reverent palette and a title that reads instantly when shared.',
+        palette: 'Ivory, Deep Green, Forest'
+    },
+    'ttlcm-40-days': {
+        title: 'TTLCM — 40 Days',
+        category: 'Faith & Church',
+        industry: 'Faith & Religion',
+        clientType: 'Freelance Client Project',
+        year: '2026',
+        software: 'Adobe Photoshop, CorelDRAW',
+        description: 'A 40-day programme flyer in navy and slate blue. Because the programme runs over a long stretch, the composition is kept legible and steady rather than loud — day count first, supporting detail second.',
+        objective: 'Present a long-running 40-day programme in one flyer that stays legible and calm across a six-week run.',
+        palette: 'Navy, Slate Blue, White'
+    },
+    'mamas-birthday-church': {
+        title: "Mama's Birthday (Church)",
+        category: 'Faith & Church',
+        industry: 'Faith & Religion',
+        clientType: 'Freelance Client Project',
+        year: '2026',
+        software: 'Adobe Photoshop, CorelDRAW',
+        description: 'A birthday celebration flyer for a church congregation on a light ground with sky-blue and coral accents. Warm and celebratory without losing the dignity of a church announcement.',
+        objective: 'Celebrate the occasion in a way that feels warm for the congregation while staying softer than the event flyers.',
+        palette: 'White, Sky Blue, Coral'
+    },
+    'mamas-birthday-2': {
+        title: "Mama's Birthday II",
+        category: 'Faith & Church',
+        industry: 'Faith & Religion',
+        clientType: 'Freelance Client Project',
+        year: '2026',
+        software: 'Adobe Photoshop, CorelDRAW',
+        description: 'The companion piece to the church birthday flyer — same warm palette and type hierarchy, rearranged into a second composition so the two can run back to back without looking repeated.',
+        objective: 'Deliver a second variation that is clearly part of the same series but distinct enough to post alongside it.',
+        palette: 'White, Coral, Teal'
+    },
+    'prince-ub-art': {
+        title: 'Prince Ub — Art Piece',
+        category: 'Social Media',
+        industry: 'Entertainment & Art',
+        clientType: 'Freelance Client Project',
+        year: '2026',
+        software: 'Adobe Photoshop, CorelDRAW',
+        description: 'A portrait-format art piece built on coral, red and orange with hard black contrast. More expressive and graphic-led than the campaign work — a chance to push colour and composition further.',
+        objective: 'Create an expressive portrait-format piece where the colour palette does the heavy lifting.',
+        palette: 'Coral, Red, Orange, Black'
+    },
+    'happy-independence': {
+        title: 'Happy Independence',
+        category: 'Social Media',
+        industry: 'Social Media',
+        clientType: 'Freelance Client Project',
+        year: '2026',
+        software: 'Adobe Photoshop, CorelDRAW',
+        description: 'An independence-day greeting design on a black ground with teal and green accents, composed as a shareable post rather than a print flyer.',
+        objective: 'Mark the day with a clean, shareable greeting that stands out in a busy feed.',
+        palette: 'Black, Teal, Green, White'
+    },
+    'seasons-greetings-2026': {
+        title: 'Seasons Greetings 2026',
+        category: 'Social Media',
+        industry: 'Social Media',
+        clientType: 'Freelance Client Project',
+        year: '2026',
+        software: 'Adobe Photoshop, CorelDRAW',
+        description: 'An end-of-year greeting in warm coral and cream with red accents — typographic and restrained, built to be posted as a single portrait card.',
+        objective: 'Close the year with a warm, on-brand greeting that reads well as a single post.',
+        palette: 'Coral, Cream, Red'
+    },
+    'welcome-to-2027': {
+        title: 'Welcome to 2027',
+        category: 'Social Media',
+        industry: 'Social Media',
+        clientType: 'Freelance Client Project',
+        year: '2027',
+        software: 'Adobe Photoshop, CorelDRAW',
+        description: 'A new-year opener in teal green, navy and sky blue. Clean, optimistic and typographic — the first piece of the 2027 calendar.',
+        objective: 'Open the new year with a fresh palette and a simple, confident typographic lock-up.',
+        palette: 'Teal Green, Navy, Sky Blue'
     }
 };
 

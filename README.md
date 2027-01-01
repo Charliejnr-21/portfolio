@@ -32,7 +32,7 @@ and the software marks in **Software & Skills** use the real logo files in `logo
 
 ## ✨ Features
 
-- 🖼 **Interactive project showcase** — a two-column case-study browser (list ↔ live preview with 3D tilt), all 16 projects still in the filtered masonry grid, plus a swipeable horizontal photo row
+- 🖼 **Interactive project showcase** — a two-column case-study browser (list ↔ live preview with 3D tilt), all 26 projects in the filtered masonry grid, plus a swipeable horizontal photo row
 - 📂 **Case-study modals** — every project opens with objective, challenge, solution, palette & typography
 - 🗂 **The Office Studio** — 30 Microsoft Word / Excel / PowerPoint deliverables with a large category presentation, per-deliverable preview and **actual file download**
 - 🧭 **My Process** — five scroll-driven steps; the rail pins on desktop, scrolls naturally on mobile
